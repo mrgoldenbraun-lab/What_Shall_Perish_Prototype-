@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://dppnqvw108udu"]
+
+[ext_resource type="Script" uid="uid://cwel46brfc84n" path="res://scene/creation_sun_boss.gd" id="1_aemtn"]
+[ext_resource type="PackedScene" uid="uid://cicteh0p8hhv" path="res://scene/transition.tscn" id="2_blbsw"]
+[ext_resource type="PackedScene" uid="uid://jtpot6txmkfa" path="res://scene/player.tscn" id="3_h6ml7"]
+[ext_resource type="PackedScene" uid="uid://dl2y2vatdmcow" path="res://scene/sun_boss.tscn" id="4_cwn7e"]
+[ext_resource type="PackedScene" uid="uid://kbqorr6puu1q" path="res://scene/sun_clone.tscn" id="5_aemtn"]
+
+[sub_resource type="Animation" id="Animation_aemtn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sun_clone:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(126, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_blbsw"]
+resource_name = "clone"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sun_clone:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(126, 0), Vector2(-130, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h6ml7"]
+_data = {
+&"RESET": SubResource("Animation_aemtn"),
+&"clone": SubResource("Animation_blbsw")
+}
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_aemtn"]
+normal = Vector2(-1, 0)
+
+[node name="creation_sun_boss" type="Node2D"]
+script = ExtResource("1_aemtn")
+
+[node name="transition" parent="." instance=ExtResource("2_blbsw")]
+autoplay = "transition"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_h6ml7")
+}
+
+[node name="player" parent="." instance=ExtResource("3_h6ml7")]
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+limit_top = -90
+limit_bottom = 90
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.25
+drag_right_margin = 0.25
+
+[node name="sun_clone" parent="." instance=ExtResource("5_aemtn")]
+position = Vector2(126, 0)
+
+[node name="sun_boss" parent="." instance=ExtResource("4_cwn7e")]
+position = Vector2(126, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(609, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_aemtn")
+
+[connection signal="animation_finished" from="transition" to="." method="_on_transition_animation_finished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

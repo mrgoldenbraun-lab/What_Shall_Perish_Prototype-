@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://cosa52vvpgnba"]
+
+[ext_resource type="Script" uid="uid://b7wacqsb8u237" path="res://scripts/warning.gd" id="1_kevi5"]
+[ext_resource type="FontFile" uid="uid://bqmpdkkquf5p3" path="res://font/Jura/static/Jura-Light.ttf" id="1_sf2m0"]
+
+[sub_resource type="Animation" id="Animation_kevi5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_sf2m0"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.5, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3sbjo"]
+_data = {
+&"RESET": SubResource("Animation_kevi5"),
+&"fade_out": SubResource("Animation_sf2m0")
+}
+
+[node name="Popup" type="Popup"]
+transparent_bg = true
+size = Vector2i(383, 100)
+visible = true
+script = ExtResource("1_kevi5")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+offset_left = 39.0
+offset_top = -3.0
+offset_right = 287.0
+offset_bottom = 37.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="CenterContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_sf2m0")
+theme_override_font_sizes/font_size = 7
+text = "Sun and Moon can't be together at the same time"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3sbjo")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

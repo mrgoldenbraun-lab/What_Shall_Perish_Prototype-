@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccjopuyx4lv4m"]
+
+[ext_resource type="Script" uid="uid://dcnluaund660c" path="res://scripts/ProjectileClass.gd" id="1_v1jrq"]
+
+[node name="projectile" type="Area2D"]
+script = ExtResource("1_v1jrq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

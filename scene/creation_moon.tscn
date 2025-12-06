@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://gywfmphxjw3y"]
+
+[ext_resource type="Script" uid="uid://b67ccq3e206u2" path="res://scripts/creation_moon.gd" id="1_ci0qc"]
+[ext_resource type="PackedScene" uid="uid://bol375exbjcx1" path="res://scene/moon.tscn" id="1_x771l"]
+[ext_resource type="PackedScene" uid="uid://cicteh0p8hhv" path="res://scene/transition.tscn" id="2_blep2"]
+[ext_resource type="PackedScene" uid="uid://jtpot6txmkfa" path="res://scene/player.tscn" id="2_ci0qc"]
+[ext_resource type="PackedScene" uid="uid://dblge6vubw4q0" path="res://scene/popup_panel.tscn" id="5_5d21a"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_blep2"]
+normal = Vector2(-1, 0)
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_ci0qc")
+
+[node name="transition" parent="." instance=ExtResource("2_blep2")]
+
+[node name="player" parent="." instance=ExtResource("2_ci0qc")]
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+limit_top = -90
+limit_bottom = 90
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.25
+drag_right_margin = 0.25
+
+[node name="moon" parent="." instance=ExtResource("1_x771l")]
+position = Vector2(111, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(609, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_blep2")
+
+[node name="PopupPanel" parent="." instance=ExtResource("5_5d21a")]
+visible = false
+
+[connection signal="animation_finished" from="transition" to="." method="_on_transition_animation_finished"]

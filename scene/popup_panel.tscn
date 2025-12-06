@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://dblge6vubw4q0"]
+
+[ext_resource type="FontFile" uid="uid://dvxxibg7ehi0m" path="res://font/Jura/static/Jura-SemiBold.ttf" id="1_jpn14"]
+[ext_resource type="Script" uid="uid://bpxby4to17m5f" path="res://scripts/popup_panel.gd" id="1_qlkem"]
+[ext_resource type="FontFile" uid="uid://bqmpdkkquf5p3" path="res://font/Jura/static/Jura-Light.ttf" id="2_qlkem"]
+
+[node name="PopupPanel" type="PopupPanel"]
+process_mode = 2
+auto_translate_mode = 1
+title = "choice"
+initial_position = 2
+size = Vector2i(306, 101)
+visible = true
+script = ExtResource("1_qlkem")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 302.0
+offset_bottom = 97.0
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="space" type="Node2D" parent="HBoxContainer"]
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_jpn14")
+text = "What will happen to this object?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="exist" type="Button" parent="HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qlkem")
+text = "Remain"
+
+[node name="perish" type="Button" parent="HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qlkem")
+text = "Perish"
+
+[node name="exit" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "x"
+flat = true
+
+[connection signal="button_up" from="HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/exist" to="." method="_on_exist_button_up"]
+[connection signal="button_up" from="HBoxContainer/CenterContainer/VBoxContainer/HBoxContainer/perish" to="." method="_on_perish_button_up"]
+[connection signal="button_down" from="HBoxContainer/exit" to="." method="_on_exit_button_down"]

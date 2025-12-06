@@ -1,0 +1,107 @@
+[gd_scene load_steps=8 format=3 uid="uid://celh0u54fx4ci"]
+
+[ext_resource type="Script" uid="uid://bhx56p5kkokeh" path="res://scripts/main_menu.gd" id="1_0iwki"]
+[ext_resource type="FontFile" uid="uid://c7n5mqvk6hoxm" path="res://font/AUGUSTUS.TTF" id="2_2fwvj"]
+[ext_resource type="FontFile" uid="uid://dvxxibg7ehi0m" path="res://font/Jura/static/Jura-SemiBold.ttf" id="2_hxu56"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2fwvj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0iwki"]
+bg_color = Color(0.45098, 0.45098, 0.560784, 1)
+draw_center = false
+border_color = Color(0.380392, 0.317647, 0.690196, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fwvj"]
+bg_color = Color(1, 0.866667, 0.333333, 1)
+border_color = Color(0.380392, 0.317647, 0.690196, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(5, 0)
+anti_aliasing = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hxu56"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0iwki")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -122.0
+offset_top = 24.0
+offset_right = 122.0
+offset_bottom = 140.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.333333, 0.666667, 0.266667, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.866667, 0.333333, 1)
+theme_override_fonts/font = ExtResource("2_2fwvj")
+theme_override_font_sizes/font_size = 32
+text = "WHAT SHALL 
+PERISH ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="new world" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_color = Color(0.2, 0.133333, 0.133333, 1)
+theme_override_colors/font_focus_color = Color(0.2, 0.133333, 0.133333, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_hxu56")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2fwvj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0iwki")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2fwvj")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0iwki")
+text = "NEW WORLD"
+icon = SubResource("ViewportTexture_hxu56")
+icon_alignment = 1
+
+[node name="exit" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_color = Color(0.2, 0.133333, 0.133333, 1)
+theme_override_colors/font_focus_color = Color(0.2, 0.133333, 0.133333, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_hxu56")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2fwvj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0iwki")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2fwvj")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0iwki")
+text = "EXIT"
+icon = SubResource("ViewportTexture_hxu56")
+icon_alignment = 1
+
+[connection signal="button_up" from="CenterContainer/VBoxContainer/VBoxContainer/new world" to="." method="_on_new_world_button_up"]
+[connection signal="button_up" from="CenterContainer/VBoxContainer/VBoxContainer/exit" to="." method="_on_exit_button_up"]

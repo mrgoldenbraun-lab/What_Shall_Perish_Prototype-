@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3sapagybehjc"]
+
+[ext_resource type="Script" uid="uid://bnvj501g37b48" path="res://scripts/timer.gd" id="1_qk0ax"]
+[ext_resource type="FontFile" uid="uid://c7n5mqvk6hoxm" path="res://font/AUGUSTUS.TTF" id="2_2ibnp"]
+
+[node name="timer" type="CanvasLayer"]
+script = ExtResource("1_qk0ax")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_2ibnp")
+text = "30 "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,213 @@
+[gd_scene load_steps=25 format=3 uid="uid://kbqorr6puu1q"]
+
+[ext_resource type="Script" uid="uid://b1nk20hkqlgub" path="res://scripts/sun_clone.gd" id="1_icjpa"]
+[ext_resource type="Texture2D" uid="uid://c1cihtahgvmxs" path="res://assets/sun/Sprite-0001.png" id="2_ta4ps"]
+[ext_resource type="Texture2D" uid="uid://2fvwgg78a6ru" path="res://assets/sun/Sprite-0003.png" id="3_icjpa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4d7cj"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kspwg"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1qnm"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmnoj"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axakj"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acm8k"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rnfw"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypt3i"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1v2av"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r0xc"]
+atlas = ExtResource("2_ta4ps")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta4ps"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yytj"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc46s"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v74j0"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_leb21"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyxvx"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih23b"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3b4a"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4o5y"]
+atlas = ExtResource("3_icjpa")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4r0xc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4d7cj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kspwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1qnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmnoj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axakj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acm8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rnfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypt3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1v2av")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r0xc")
+}],
+"loop": false,
+"name": &"created",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4d7cj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kspwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1qnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmnoj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axakj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acm8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rnfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypt3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1v2av")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r0xc")
+}],
+"loop": false,
+"name": &"created_dramatic",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta4ps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yytj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uc46s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v74j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_leb21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyxvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ih23b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3b4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4o5y")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kspwg"]
+radius = 24.0208
+
+[node name="sun_clone" type="CharacterBody2D" groups=["Creation"]]
+script = ExtResource("1_icjpa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4r0xc")
+animation = &"idle"
+
+[node name="projectile_timer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[node name="reload_timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="dead_zone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dead_zone"]
+shape = SubResource("CircleShape2D_kspwg")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="projectile_timer" to="." method="_on_projectile_timer_timeout"]
+[connection signal="timeout" from="reload_timer" to="." method="_on_reload_timer_timeout"]
+[connection signal="body_entered" from="dead_zone" to="." method="_on_dead_zone_body_entered"]

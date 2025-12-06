@@ -1,0 +1,130 @@
+[gd_scene load_steps=9 format=3 uid="uid://47uhdsrjvv5u"]
+
+[ext_resource type="PackedScene" uid="uid://cicteh0p8hhv" path="res://scene/transition.tscn" id="1_ppr34"]
+[ext_resource type="Script" uid="uid://ci46nsmqqucoj" path="res://scripts/sun_and_moon_creation.gd" id="1_s8lig"]
+[ext_resource type="PackedScene" uid="uid://b12uxlrm6y55k" path="res://scene/ultra_moon.tscn" id="2_xbtpo"]
+[ext_resource type="PackedScene" uid="uid://jtpot6txmkfa" path="res://scene/player.tscn" id="3_im0rc"]
+[ext_resource type="PackedScene" uid="uid://dt6l0ee5ujfwh" path="res://scene/ultra_sun.tscn" id="3_s8lig"]
+
+[sub_resource type="Animation" id="Animation_abfn4"]
+resource_name = "creation_of_balance"
+length = 6.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("center_of_sun/ultra_sun")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_created"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("center_of_moon/ultra_moon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_created"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("center_of_sun:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2, 2.5, 3, 3.5, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.5708, 4.10152, 7.24312, 31.4159]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("center_of_moon:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2, 2.5, 3, 3.5, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -2.51327, -6.28319, -11.3097, -50.2655]
+}
+
+[sub_resource type="Animation" id="Animation_s8lig"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("center_of_sun:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("center_of_moon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6wsww"]
+_data = {
+&"RESET": SubResource("Animation_s8lig"),
+&"creation_of_balance": SubResource("Animation_abfn4")
+}
+
+[node name="creation_of_balance" type="Node2D"]
+script = ExtResource("1_s8lig")
+
+[node name="transition" parent="." instance=ExtResource("1_ppr34")]
+
+[node name="balance_animation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_6wsww")
+}
+
+[node name="center_of_sun" type="Node2D" parent="."]
+
+[node name="ultra_sun" parent="center_of_sun" instance=ExtResource("3_s8lig")]
+position = Vector2(-128, 0)
+
+[node name="center_of_moon" type="Node2D" parent="."]
+
+[node name="ultra_moon" parent="center_of_moon" instance=ExtResource("2_xbtpo")]
+position = Vector2(88, 0)
+
+[node name="player" parent="." instance=ExtResource("3_im0rc")]
+process_mode = 3
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+limit_top = -90
+limit_bottom = 90
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.25
+drag_right_margin = 0.25
+
+[connection signal="animation_finished" from="transition" to="." method="_on_transition_animation_finished"]
+[connection signal="animation_finished" from="balance_animation" to="." method="_on_balance_animation_animation_finished"]
