@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dppnqvw108udu"]
+[gd_scene format=3 uid="uid://dppnqvw108udu"]
 
 [ext_resource type="Script" uid="uid://cwel46brfc84n" path="res://scene/creation_sun_boss.gd" id="1_aemtn"]
 [ext_resource type="PackedScene" uid="uid://cicteh0p8hhv" path="res://scene/transition.tscn" id="2_blbsw"]
@@ -45,20 +45,18 @@ _data = {
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_aemtn"]
 normal = Vector2(-1, 0)
 
-[node name="creation_sun_boss" type="Node2D"]
+[node name="creation_sun_boss" type="Node2D" unique_id=2033697872]
 script = ExtResource("1_aemtn")
 
-[node name="transition" parent="." instance=ExtResource("2_blbsw")]
-autoplay = "transition"
+[node name="transition" parent="." unique_id=2045229394 instance=ExtResource("2_blbsw")]
+autoplay = &"transition"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_h6ml7")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1040601099]
+libraries/ = SubResource("AnimationLibrary_h6ml7")
 
-[node name="player" parent="." instance=ExtResource("3_h6ml7")]
+[node name="player" parent="." unique_id=766371354 instance=ExtResource("3_h6ml7")]
 
-[node name="Camera2D" type="Camera2D" parent="player"]
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1400439828]
 limit_top = -90
 limit_bottom = 90
 drag_horizontal_enabled = true
@@ -66,16 +64,16 @@ drag_vertical_enabled = true
 drag_left_margin = 0.25
 drag_right_margin = 0.25
 
-[node name="sun_clone" parent="." instance=ExtResource("5_aemtn")]
+[node name="sun_clone" parent="." unique_id=306368218 instance=ExtResource("5_aemtn")]
 position = Vector2(126, 0)
 
-[node name="sun_boss" parent="." instance=ExtResource("4_cwn7e")]
+[node name="sun_boss" parent="." unique_id=54575876 instance=ExtResource("4_cwn7e")]
 position = Vector2(126, 0)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1376697219]
 position = Vector2(609, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=969977879]
 shape = SubResource("WorldBoundaryShape2D_aemtn")
 
 [connection signal="animation_finished" from="transition" to="." method="_on_transition_animation_finished"]

@@ -7,14 +7,18 @@ signal attack_start
 func _ready() -> void:
 	sun_boss.connect("sun_hit", Callable(self, "_on_sun_hit"))
 
-func _on_transition_animation_finished(anim_name: StringName) -> void:
+func _on_transition_animation_finished(_anim_name: StringName) -> void:
 	sun_clone_animation.play("clone")
 
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	emit_signal("attack_start")
+	sun_clone.connect("sun_hit", Callable(self, "_on_sun_clone_hit"))
 	
 func _on_sun_hit():
 	show_explosion()
+	
+func _on_sun_clone_hit():
+	sun_clone.queue_free()
 	
 func show_explosion():
 	var explosion_overlay = preload("res://scene/explosion_overlay.tscn")

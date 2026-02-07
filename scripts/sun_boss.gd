@@ -1,78 +1,11 @@
-extends CharacterBody2D
-
-@onready var reload_timer: Timer = $reload_timer
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var player: CharacterBody2D = $"../player"
-@onready var projectile_timer: Timer = $projectile_timer
-@onready var sun_projectile = preload("res://scene/sun_projectile.tscn")
-var is_fighting := false
-var total_projectile := 0
-var already_created := true
-signal sun_hit
+extends Sun
 
 func _ready() -> void:
-	sprite.frame == 0
-	sprite.play("idle")
+	super()
+	already_created = true
 	get_parent().connect("attack_start", Callable(self, "_on_start_attack"))
-	
-func _physics_process(delta: float) -> void:
-	var sun_target_range := 150
-	var sun_current_range := player.global_position.x - global_position.x
-	var player_current_position := player.global_position.x
-	var sun_accel := 5
-	
-	if is_fighting:
-		if already_created == true:
-			if abs(sun_current_range) > sun_target_range:
-				var sun_target_position = lerp(global_position.x, player_current_position - sign(sun_current_range) * sun_target_range, delta * sun_accel)
-				velocity.x = (sun_target_position - global_position.x) / delta
-			else:
-				velocity.x = 0
-			
-			var creations = get_tree().get_nodes_in_group("Creation")
-			var minimal_distance := 100
-			for creation in creations:
-				if creation is CharacterBody2D:
-					if creation == self:
-						continue			
-					var offset = position - creation.position
-					var distance = offset.length()
-					if distance < minimal_distance:
-						var push_direction = offset.normalized()
-						position += (push_direction) 
-			
-			move_and_slide()	
-			
 
 func _on_start_attack():
 	is_fighting = true
-	projectile_timer.start()
-
-# remove the projectile
-func _on_projectile_timer_timeout() -> void:
-	var projectile = sun_projectile.instantiate()
-	projectile.global_position = global_position
-	get_tree().current_scene.add_child(projectile)
-	total_projectile += 1
-	
-	if total_projectile < 12:
-		projectile_timer.start()
-	else:
-		reload_timer.start()
-		total_projectile = 0
-
-func _on_dead_zone_body_entered(body: Node2D) -> void:
-	if already_created == true:
-		if body.is_in_group("Player"):
-			if is_fighting:
-				emit_signal("sun_hit")
-
-func _on_animated_sprite_2d_animation_finished() -> void:
-	if sprite.animation == "created":
-		if is_fighting:
-			already_created = true
-			sprite.play("idle")
-			projectile_timer.start()
-
-func _on_reload_timer_timeout() -> void:
+	sprite.play("idle")
 	projectile_timer.start()

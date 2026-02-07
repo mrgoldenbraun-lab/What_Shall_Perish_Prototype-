@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dl2y2vatdmcow"]
+[gd_scene format=3 uid="uid://dl2y2vatdmcow"]
 
 [ext_resource type="Script" uid="uid://eouyc8ayn0de" path="res://scripts/sun_boss.gd" id="1_8476i"]
 [ext_resource type="Texture2D" uid="uid://c1cihtahgvmxs" path="res://assets/sun/Sprite-0001.png" id="2_tvmdd"]
@@ -188,23 +188,24 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_kspwg"]
 radius = 24.0208
 
-[node name="sun_boss" type="CharacterBody2D" groups=["Creation"]]
+[node name="sun_boss" type="CharacterBody2D" unique_id=1333318651 groups=["Creation"]]
 script = ExtResource("1_8476i")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=868489200]
 sprite_frames = SubResource("SpriteFrames_4r0xc")
 animation = &"created_dramatic"
+frame = 9
 
-[node name="projectile_timer" type="Timer" parent="."]
+[node name="projectile_timer" type="Timer" parent="." unique_id=1649845740]
 wait_time = 0.4
 one_shot = true
 
-[node name="reload_timer" type="Timer" parent="."]
+[node name="reload_timer" type="Timer" parent="." unique_id=1936638649]
 one_shot = true
 
-[node name="dead_zone" type="Area2D" parent="."]
+[node name="dead_zone" type="Area2D" parent="." unique_id=1759301603]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dead_zone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dead_zone" unique_id=1652055491]
 shape = SubResource("CircleShape2D_kspwg")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
